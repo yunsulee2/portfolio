@@ -195,23 +195,23 @@ test('the portfolio home is reduced to exactly three overview scenes', () => {
   assert.equal((html.match(/<article class="home-scene/g) || []).length, 3);
   assert.match(
     html,
-    /data-scene-target="intro"[^>]*><span>01<\/span> 소개<\/button>[\s\S]*?data-scene-target="awards"[^>]*><span>02<\/span> 수상<\/button>[\s\S]*?data-scene-target="projects"[^>]*><span>03<\/span> 프로젝트<\/button>/,
+    /data-scene-target="intro"[^>]*><span>01<\/span> 소개<\/button>[\s\S]*?data-scene-target="awards"[^>]*><span>02<\/span> 수상 · 활동<\/button>[\s\S]*?data-scene-target="projects"[^>]*><span>03<\/span> 프로젝트<\/button>/,
   );
   assert.match(
     html,
     /data-scene="intro"[\s\S]*?data-scene="awards"[\s\S]*?data-scene="projects"/,
   );
-  assert.match(html, /data-scene-jump="awards">\s*수상 보기/);
+  assert.match(html, /data-scene-jump="awards">\s*수상 · 활동 보기/);
   assert.match(html, /02 · Recognition/);
   assert.match(html, /03 · Selected Work/);
   assert.match(html, /id="project-overview"/);
   assert.match(html, /id="award-overview"/);
 });
 
-test('the overview reuses all 16 projects and all 8 awards as clickable detail sources', () => {
+test('the overview reuses all 16 projects and all 9 awards and activities as clickable detail sources', () => {
   assert.ok(appJs.includes("work.querySelectorAll('.entry:not([data-portfolio-status=\"archived\"])')"));
   assert.ok(appJs.includes("awardsSource.querySelectorAll(':scope > .wrap > .entry')"));
-  assert.equal((awards.match(/<div class="entry rev">/g) || []).length, 8);
+  assert.equal((awards.match(/<div class="entry rev"(?: data-activity)?>/g) || []).length, 9);
   assert.ok(appJs.includes("button.dataset.open = `project:${project.id}`"));
   assert.ok(appJs.includes("button.dataset.open = `award:${award.id}`"));
 });
@@ -291,7 +291,7 @@ test('the award overview gives every placement a prominent result label', () => 
   assert.match(appJs, /'02': \{[^}]*photo: true/);
   assert.match(appJs, /const cardImageSource = highlight\.overviewImage/);
   assert.match(appJs, /\(highlight\.featured \|\| highlight\.photo\) \? award\.images\[0\]\?\.src/);
-  assert.match(appJs, /const awardOverviewOrder = \['01', '05', '02', '08', '03', '04', '06', '07'\]/);
+  assert.match(appJs, /const awardOverviewOrder = \['01', '05', '02', '08', '03', '09', '04', '06', '07'\]/);
   assert.match(appCss, /grid-template-columns:repeat\(12,minmax\(0,1fr\)\)/);
   assert.match(appCss, /\.award-card:nth-child\(-n\+3\)\{grid-column:span 4\}/);
   assert.doesNotMatch(appCss, /\.award-card:first-child\{[\s\S]*?grid-row:span 2/);

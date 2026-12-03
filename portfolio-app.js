@@ -57,7 +57,9 @@
     }).filter((item) => item.src);
     const images = media.filter((item) => item.type === 'image');
 
-    return { type, id, title, subtitle, description, features, tags, chips, links, images, media };
+    const detailLabel = type === 'project' ? 'Project' : entry.hasAttribute('data-activity') ? 'Activity' : 'Award';
+
+    return { type, id, title, subtitle, description, features, tags, chips, links, images, media, detailLabel };
   };
 
   const projects = [...work.querySelectorAll('.entry:not([data-portfolio-status="archived"])')]
@@ -150,6 +152,7 @@
       '06': { rank: '본선 진출', proof: '예선 통과 · 본선 7팀', status: 'FINALIST' },
       '07': { rank: '1차 합격', proof: 'SK하이닉스 · AI 네이티브 인재', status: 'IN PROGRESS' },
       '08': { rank: '우수상', proof: '수원대학교 · 상금 50만 원', status: 'EXCELLENCE' },
+      '09': { rank: '강연', proof: '창업 학생 대상 · 1시간', status: 'SPEAKING', photo: true, photoPosition: 'center 35%' },
     };
     const highlight = highlights[award.id] || {
       rank: award.chips[0] || '수상',
@@ -178,7 +181,7 @@
     button.innerHTML = `
       ${cardImage}
       <span class="award-card-top">
-        <span class="award-card-index">AWARD ${escapeHtml(award.id)}</span>
+        <span class="award-card-index">${award.detailLabel.toUpperCase()} ${escapeHtml(award.id)}</span>
         <span class="award-card-status">${escapeHtml(highlight.status)}</span>
       </span>
       <strong class="award-card-rank">${escapeHtml(highlight.rank)}</strong>
@@ -195,7 +198,7 @@
 
   const renderOverview = () => {
     projectOverview.replaceChildren(...projects.map(createProjectCard));
-    const awardOverviewOrder = ['01', '05', '02', '08', '03', '04', '06', '07'];
+    const awardOverviewOrder = ['01', '05', '02', '08', '03', '09', '04', '06', '07'];
     const overviewAwards = awardOverviewOrder
       .map((awardId) => awards.find((award) => award.id === awardId))
       .filter(Boolean);
@@ -204,7 +207,7 @@
     const projectCount = app.querySelector('.project-scene .scene-heading > p');
     const awardCount = app.querySelector('.award-scene .scene-heading > p');
     if (projectCount) projectCount.innerHTML = `<b>${projects.length}개</b>의 작업을 선택해 자세히 볼 수 있습니다.`;
-    if (awardCount) awardCount.innerHTML = `<b>1위 수상 3회</b>를 포함한 ${awards.length}개의 성과입니다.`;
+    if (awardCount) awardCount.innerHTML = `<b>1위 수상 3회</b>를 포함한 ${awards.length}개의 성과와 활동입니다.`;
   };
 
   const mediaMarkup = (item) => {
@@ -254,7 +257,7 @@
 
     detailContent.innerHTML = `
       <div class="detail-info">
-        <p class="detail-type">${item.type === 'project' ? 'Project' : 'Award'} · ${escapeHtml(item.id)}</p>
+        <p class="detail-type">${item.detailLabel} · ${escapeHtml(item.id)}</p>
         <h1 class="detail-title" tabindex="-1">${escapeHtml(item.title)}</h1>
         ${item.subtitle ? `<p class="detail-subtitle">${escapeHtml(item.subtitle)}</p>` : ''}
         ${item.description ? `<div class="detail-desc">${item.description}</div>` : ''}
