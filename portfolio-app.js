@@ -153,6 +153,7 @@
       '07': { rank: '1차 합격', proof: 'SK하이닉스 · AI 네이티브 인재', status: 'IN PROGRESS' },
       '08': { rank: '우수상', proof: '수원대학교 · 상금 50만 원', status: 'EXCELLENCE' },
       '09': { rank: '강연', proof: '창업 학생 대상 · 1시간', status: 'SPEAKING', photo: true, photoPosition: 'center 35%' },
+      '10': { rank: 'TOP 10', proof: '경기·인천권 지역리그', status: 'SELECTED' },
     };
     const highlight = highlights[award.id] || {
       rank: award.chips[0] || '수상',
@@ -198,7 +199,7 @@
 
   const renderOverview = () => {
     projectOverview.replaceChildren(...projects.map(createProjectCard));
-    const awardOverviewOrder = ['01', '05', '02', '08', '03', '09', '04', '06', '07'];
+    const awardOverviewOrder = ['01', '05', '02', '08', '03', '09', '10', '04', '06', '07'];
     const overviewAwards = awardOverviewOrder
       .map((awardId) => awards.find((award) => award.id === awardId))
       .filter(Boolean);
@@ -213,7 +214,7 @@
   const mediaMarkup = (item) => {
     if (!item.media.length) {
       return `
-        <div class="detail-award-poster" aria-label="${escapeHtml(item.title)} 수상 요약">
+        <div class="detail-award-poster" aria-label="${escapeHtml(item.title)} 요약">
           <span>${escapeHtml(item.id)} · Recognition</span>
           <div class="medal" aria-hidden="true">✦</div>
           <strong>${escapeHtml(item.subtitle || item.chips[0] || item.title)}</strong>

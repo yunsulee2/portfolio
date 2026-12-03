@@ -208,10 +208,10 @@ test('the portfolio home is reduced to exactly three overview scenes', () => {
   assert.match(html, /id="award-overview"/);
 });
 
-test('the overview reuses all 16 projects and all 9 awards and activities as clickable detail sources', () => {
+test('the overview reuses all 16 projects and all 10 awards and activities as clickable detail sources', () => {
   assert.ok(appJs.includes("work.querySelectorAll('.entry:not([data-portfolio-status=\"archived\"])')"));
   assert.ok(appJs.includes("awardsSource.querySelectorAll(':scope > .wrap > .entry')"));
-  assert.equal((awards.match(/<div class="entry rev"(?: data-activity)?>/g) || []).length, 9);
+  assert.equal((awards.match(/<div class="entry rev"(?: data-activity)?>/g) || []).length, 10);
   assert.ok(appJs.includes("button.dataset.open = `project:${project.id}`"));
   assert.ok(appJs.includes("button.dataset.open = `award:${award.id}`"));
 });
@@ -291,7 +291,7 @@ test('the award overview gives every placement a prominent result label', () => 
   assert.match(appJs, /'02': \{[^}]*photo: true/);
   assert.match(appJs, /const cardImageSource = highlight\.overviewImage/);
   assert.match(appJs, /\(highlight\.featured \|\| highlight\.photo\) \? award\.images\[0\]\?\.src/);
-  assert.match(appJs, /const awardOverviewOrder = \['01', '05', '02', '08', '03', '09', '04', '06', '07'\]/);
+  assert.match(appJs, /const awardOverviewOrder = \['01', '05', '02', '08', '03', '09', '10', '04', '06', '07'\]/);
   assert.match(appCss, /grid-template-columns:repeat\(12,minmax\(0,1fr\)\)/);
   assert.match(appCss, /\.award-card:nth-child\(-n\+3\)\{grid-column:span 4\}/);
   assert.doesNotMatch(appCss, /\.award-card:first-child\{[\s\S]*?grid-row:span 2/);
