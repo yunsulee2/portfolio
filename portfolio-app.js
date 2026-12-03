@@ -290,8 +290,9 @@
     const scene = home.querySelector(`[data-scene="${name}"]`);
     if (!scene) return;
     setSceneActive(name);
+    const top = home.scrollTop + scene.getBoundingClientRect().top - home.getBoundingClientRect().top;
     home.scrollTo({
-      top: scene.offsetTop,
+      top,
       behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth',
     });
   };

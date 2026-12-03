@@ -311,7 +311,7 @@ test('the main experience presents three full-screen scenes in a vertical scroll
   assert.match(appCss, /scroll-snap-type:y mandatory/);
   assert.match(appCss, /\.home-scene\{[\s\S]*?height:100%;[\s\S]*?min-height:100%;/);
   assert.match(appCss, /scroll-snap-align:start/);
-  assert.match(appJs, /home\.scrollTo\(\{[\s\S]*?top: scene\.offsetTop/);
+  assert.match(appJs, /home\.scrollTop \+ scene\.getBoundingClientRect\(\)\.top - home\.getBoundingClientRect\(\)\.top/);
   assert.doesNotMatch(appCss, /scroll-snap-type:x mandatory/);
   assert.match(appCss, /\.detail-stage img\.is-active,[\s\S]*?\.detail-stage video\.is-active\{opacity:1;pointer-events:auto;z-index:1\}/);
 });
