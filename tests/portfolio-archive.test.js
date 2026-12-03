@@ -261,17 +261,13 @@ test('the Yogiyo hackathon shows its winner photo and 186-team grand prize resul
   assert.match(appJs, /photoPosition: 'center 48%'/);
 });
 
-test('the project overview adds premium hierarchy without hiding the full catalog', () => {
-  assert.match(appJs, /const isSpotlight = projectIndex < 5/);
-  assert.match(appJs, /button\.classList\.toggle\('has-live', Boolean\(liveLink\)\)/);
-  assert.match(appJs, /project-card-status/);
-  assert.match(appJs, /project-card-subtitle/);
-  assert.match(appJs, /project-card-open/);
-  assert.match(appCss, /grid-auto-rows:minmax\(88px,1fr\)/);
-  assert.match(appCss, /\.project-card:nth-child\(-n\+5\)\{grid-row:span 2\}/);
-  assert.match(appCss, /\.project-card:not\(\.is-spotlight\) \.project-card-foot > span:first-child\{display:none\}/);
-  assert.match(appCss, /@media\(max-width:620px\)[\s\S]*?grid-template-columns:repeat\(3,minmax\(0,1fr\)\);grid-auto-rows:minmax\(90px,1fr\)/);
-  assert.match(appCss, /@media\(max-width:620px\)[\s\S]*?\.project-card:nth-child\(-n\+5\)\{grid-row:auto\}/);
+test('the project overview uses uniform cards in a responsive grid', () => {
+  assert.match(appJs, /project-card-caption/);
+  assert.match(appJs, /hasLiveDemo/);
+  assert.match(appCss, /\.project-overview-grid\{[^}]*grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
+  assert.match(appCss, /@media\(max-width:620px\)[\s\S]*?\.project-overview-grid\{grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
+  assert.match(appCss, /\.project-overview-grid\{[^}]*grid-auto-rows:clamp\(/);
+  assert.doesNotMatch(appCss, /\.project-card[^{}]*\{[^}]*grid-row:span/);
 });
 
 test('the award overview gives every placement a prominent result label', () => {
