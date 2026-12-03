@@ -208,7 +208,7 @@ test('the portfolio home is reduced to exactly three overview scenes', () => {
   assert.match(html, /id="award-overview"/);
 });
 
-test('the overview reuses all 16 projects and all 10 awards and activities as clickable detail sources', () => {
+test('the overview includes all 16 projects and all 10 awards and activities', () => {
   assert.ok(appJs.includes("work.querySelectorAll('.entry:not([data-portfolio-status=\"archived\"])')"));
   assert.ok(appJs.includes("awardsSource.querySelectorAll(':scope > .wrap > .entry')"));
   assert.equal((awards.match(/<div class="entry rev"(?: data-activity)?>/g) || []).length, 10);
@@ -227,12 +227,12 @@ test('the AX talent war award includes the supplied hackathon photo', () => {
   assert.ok(fs.existsSync(path.join(root, source)));
 });
 
-test('the school hackathon uses the supplied photo only on its overview card', () => {
+test('the school hackathon retains its detail photo with a compact overview card', () => {
   const schoolAward = awards.split('<!-- 03 2026 교내 해커톤 우수상 -->')[1]
     .split('<!-- 04 K-AI Contents Award 본선 -->')[0];
   const overviewSource = 'assets/projects/school-hackathon/card.jpg';
 
-  assert.ok(appJs.includes(`overviewImage: '${overviewSource}'`));
+  assert.ok(!appJs.includes(overviewSource));
   assert.ok(fs.existsSync(path.join(root, overviewSource)));
   assert.ok(schoolAward.includes('src="assets/hackathon-2026.jpg"'));
   assert.ok(!schoolAward.includes(overviewSource));
@@ -254,9 +254,9 @@ test('the Yogiyo hackathon shows its winner photo and 186-team grand prize resul
     crypto.createHash('sha256').update(fs.readFileSync(path.join(root, source))).digest('hex'),
     'f00481fc73d875bba706ae44d28b8709fa01340c74cea86aa0a45be8b5f66477',
   );
-  assert.match(appJs, /'05': \{[\s\S]*?rank: '최종 1위'[\s\S]*?status: 'GRAND WINNER'[\s\S]*?winner: true[\s\S]*?photo: true/);
+  assert.match(appJs, /'05': \{[\s\S]*?rank: '최종 1위'[\s\S]*?winner: true[\s\S]*?photo: true/);
   assert.match(appJs, /proof: '최우수상 · 상금 200만원'/);
-  assert.match(appJs, /if \(highlight\.metrics\?\.length\) button\.classList\.add\('has-metrics'\)/);
+  assert.match(appJs, /const metrics = highlight\.metrics\?\.length/);
   assert.match(appJs, /\{ value: '186팀', label: '참가 규모' \}[\s\S]*?\{ value: '8팀', label: '본선 진출' \}[\s\S]*?\{ value: '1위', label: '최종 순위' \}/);
   assert.match(appJs, /photoPosition: 'center 48%'/);
 });
@@ -267,10 +267,10 @@ test('the project overview adds premium hierarchy without hiding the full catalo
   assert.match(appJs, /project-card-status/);
   assert.match(appJs, /project-card-subtitle/);
   assert.match(appJs, /project-card-open/);
-  assert.match(appCss, /grid-template-rows:repeat\(4,minmax\(0,1fr\)\)/);
+  assert.match(appCss, /grid-auto-rows:minmax\(88px,1fr\)/);
   assert.match(appCss, /\.project-card:nth-child\(-n\+5\)\{grid-row:span 2\}/);
   assert.match(appCss, /\.project-card:not\(\.is-spotlight\) \.project-card-foot > span:first-child\{display:none\}/);
-  assert.match(appCss, /@media\(max-width:620px\)[\s\S]*?grid-template-columns:repeat\(3,minmax\(0,1fr\)\);grid-template-rows:repeat\(5,minmax\(0,1fr\)\)/);
+  assert.match(appCss, /@media\(max-width:620px\)[\s\S]*?grid-template-columns:repeat\(3,minmax\(0,1fr\)\);grid-auto-rows:minmax\(90px,1fr\)/);
   assert.match(appCss, /@media\(max-width:620px\)[\s\S]*?\.project-card:nth-child\(-n\+5\)\{grid-row:auto\}/);
 });
 
@@ -289,11 +289,11 @@ test('the award overview gives every placement a prominent result label', () => 
   assert.match(appJs, /button\.dataset\.result = highlight\.rank/);
   assert.match(appJs, /award-card-rank/);
   assert.match(appJs, /'02': \{[^}]*photo: true/);
-  assert.match(appJs, /const cardImageSource = highlight\.overviewImage/);
-  assert.match(appJs, /\(highlight\.featured \|\| highlight\.photo\) \? award\.images\[0\]\?\.src/);
+  assert.match(appJs, /createElement\(highlight\.summaryOnly \? 'article' : 'button'\)/);
+  assert.match(appJs, /highlight\.photo \? award\.images\[0\]\?\.src/);
   assert.match(appJs, /const awardOverviewOrder = \['01', '05', '02', '08', '03', '09', '10', '04', '06', '07'\]/);
   assert.match(appCss, /grid-template-columns:repeat\(12,minmax\(0,1fr\)\)/);
-  assert.match(appCss, /\.award-card:nth-child\(-n\+3\)\{grid-column:span 4\}/);
+  assert.match(appCss, /\.award-card\.is-winner\{\s*grid-column:span 4;\s*min-height:/);
   assert.doesNotMatch(appCss, /\.award-card:first-child\{[\s\S]*?grid-row:span 2/);
 });
 

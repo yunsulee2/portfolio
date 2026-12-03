@@ -119,7 +119,6 @@
       '01': {
         rank: '최종 1위',
         proof: '193팀 중 1등',
-        status: 'GRAND WINNER',
         winner: true,
         photo: true,
         metrics: [
@@ -128,18 +127,15 @@
           { value: '2일', label: '무박 개발' },
         ],
       },
-      '02': { rank: '부문 1위', proof: '5,300명 지원 · 최종 6인', status: 'CATEGORY WINNER', winner: true, photo: true },
+      '02': { rank: '부문 1위', proof: '5,300명 지원 · 최종 6인', winner: true, photo: true },
       '03': {
         rank: '우수상',
         proof: '출시 1주일 · 사용자 100명',
-        status: 'EXCELLENCE',
-        overviewImage: 'assets/projects/school-hackathon/card.jpg',
       },
-      '04': { rank: '본선', proof: 'Track B · AI 솔루션', status: 'FINALIST' },
+      '04': { rank: '본선', proof: 'Track B · AI 솔루션' },
       '05': {
         rank: '최종 1위',
         proof: '최우수상 · 상금 200만원',
-        status: 'GRAND WINNER',
         winner: true,
         photo: true,
         photoPosition: 'center 48%',
@@ -149,51 +145,44 @@
           { value: '1위', label: '최종 순위' },
         ],
       },
-      '06': { rank: '본선 진출', proof: '예선 통과 · 본선 7팀', status: 'FINALIST' },
-      '07': { rank: '1차 합격', proof: 'SK하이닉스 · AI 네이티브 인재', status: 'IN PROGRESS' },
-      '08': { rank: '우수상', proof: '수원대학교 · 상금 50만 원', status: 'EXCELLENCE' },
-      '09': { rank: '강연', proof: '창업 학생 대상 · 1시간', status: 'SPEAKING', photo: true, photoPosition: 'center 35%' },
-      '10': { rank: 'TOP 10', proof: '경기·인천권 지역리그', status: 'SELECTED' },
+      '06': { rank: '본선 진출', proof: '예선 통과 · 본선 7팀' },
+      '07': { rank: '1차 합격', proof: 'SK하이닉스 · AI 네이티브 인재', summaryOnly: true },
+      '08': { rank: '우수상', proof: '수원대학교 · 상금 50만 원' },
+      '09': { rank: '강연', proof: '창업 학생 대상 · 1시간' },
+      '10': { rank: 'TOP 10', proof: '경기·인천권 지역리그', summaryOnly: true },
     };
     const highlight = highlights[award.id] || {
       rank: award.chips[0] || '수상',
       proof: award.subtitle || 'Award',
-      status: 'RECOGNITION',
     };
-    const button = document.createElement('button');
-    button.type = 'button';
+    const button = document.createElement(highlight.summaryOnly ? 'article' : 'button');
     button.className = 'award-card';
-    if (highlight.featured) button.classList.add('is-featured');
+    if (!highlight.summaryOnly) {
+      button.type = 'button';
+      button.dataset.open = `award:${award.id}`;
+      button.setAttribute('aria-label', `${award.title}, ${highlight.rank}, 자세히 보기`);
+    }
     if (highlight.winner) button.classList.add('is-winner');
-    if (highlight.metrics?.length) button.classList.add('has-metrics');
     if (highlight.photoPosition) button.style.setProperty('--award-photo-position', highlight.photoPosition);
-    button.dataset.open = `award:${award.id}`;
     button.dataset.result = highlight.rank;
-    button.setAttribute('aria-label', `${award.id}. ${award.title}, ${highlight.rank}, 자세히 보기`);
+
     const metrics = highlight.metrics?.length
       ? `<span class="award-card-metrics">${highlight.metrics.map((metric) => `
           <span><b>${escapeHtml(metric.value)}</b><small>${escapeHtml(metric.label)}</small></span>`).join('')}</span>`
       : '';
-    const cardImageSource = highlight.overviewImage
-      || ((highlight.featured || highlight.photo) ? award.images[0]?.src : '');
+    const cardImageSource = highlight.photo ? award.images[0]?.src : '';
     const cardImage = cardImageSource
       ? `<img class="award-card-photo" src="${escapeHtml(cardImageSource)}" alt="" loading="lazy">`
       : '';
     button.innerHTML = `
       ${cardImage}
-      <span class="award-card-top">
-        <span class="award-card-index">${award.detailLabel.toUpperCase()} ${escapeHtml(award.id)}</span>
-        <span class="award-card-status">${escapeHtml(highlight.status)}</span>
-      </span>
       <strong class="award-card-rank">${escapeHtml(highlight.rank)}</strong>
-      <span class="award-card-content">
-        ${metrics}
-        <span class="award-card-copy">
-          <strong class="award-card-title">${escapeHtml(award.title)}</strong>
-          <span class="award-card-proof"><i aria-hidden="true">✦</i>${escapeHtml(highlight.proof)}</span>
-        </span>
+      ${metrics}
+      <span class="award-card-copy">
+        <strong class="award-card-title">${escapeHtml(award.title)}</strong>
+        <span class="award-card-proof">${escapeHtml(highlight.proof)}</span>
       </span>
-      <span class="award-card-cta">자세히 보기 <span aria-hidden="true">↗</span></span>`;
+      ${highlight.summaryOnly ? '' : `<span class="award-card-cta" aria-hidden="true">${highlight.winner ? '자세히 보기 ' : ''}<span>↗</span></span>`}`;
     return button;
   };
 

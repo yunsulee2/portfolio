@@ -316,7 +316,7 @@ body.portfolio-app-ready .portfolio-app{
 }
 
 .project-scene,
-.award-scene{padding:clamp(28px,5vh,54px) clamp(24px,4vw,64px);display:flex;flex-direction:column}
+.award-scene{height:auto;padding:clamp(28px,5vh,54px) clamp(24px,4vw,64px);display:flex;flex-direction:column}
 
 .project-scene{background:linear-gradient(145deg,#151721,#0d0f16)}
 .award-scene{
@@ -357,7 +357,7 @@ body.portfolio-app-ready .portfolio-app{
   min-height:0;
   display:grid;
   grid-template-columns:repeat(5,minmax(0,1fr));
-  grid-template-rows:repeat(4,minmax(0,1fr));
+  grid-auto-rows:minmax(88px,1fr);
   gap:clamp(8px,1vw,14px);
 }
 
@@ -536,70 +536,53 @@ body.portfolio-app-ready .portfolio-app{
 .project-card:hover .project-card-open i,.project-card:focus-visible .project-card-open i{transform:translate(2px,-2px)}
 
 .award-overview-grid{
-  flex:1;
-  min-height:0;
   display:grid;
   grid-template-columns:repeat(12,minmax(0,1fr));
-  grid-template-rows:repeat(2,minmax(0,1fr));
-  gap:clamp(10px,1vw,16px);
+  gap:clamp(8px,1vw,16px);
 }
 
 .award-card{
   position:relative;
   grid-column:span 3;
   min-width:0;
-  min-height:0;
-  padding:clamp(17px,1.8vw,28px);
+  padding:12px clamp(12px,1.4vw,20px);
   display:grid;
-  grid-template-rows:auto auto 1fr auto;
-  gap:clamp(9px,1.2vh,15px);
+  grid-template-columns:minmax(0,1fr) auto;
+  align-content:start;
+  align-items:center;
+  gap:6px 10px;
   overflow:hidden;
   border:1px solid rgba(255,255,255,.13);
-  border-radius:20px;
+  border-radius:14px;
   background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.025));
-  cursor:pointer;
   text-align:left;
   isolation:isolate;
-  transition:transform .22s,border-color .22s,background .22s,box-shadow .22s;
 }
 
-.award-card:nth-child(-n+3){grid-column:span 4}
+button.award-card{
+  cursor:pointer;
+  transition:transform .22s,border-color .22s,box-shadow .22s;
+}
+
+button.award-card:hover,
+button.award-card:focus-visible{
+  transform:translateY(-2px);
+  border-color:rgba(247,215,121,.58);
+  box-shadow:0 14px 36px rgba(0,0,0,.22);
+}
 
 .award-card.is-winner{
+  grid-column:span 4;
+  min-height:clamp(220px,31vh,320px);
+  padding:clamp(16px,2vw,30px);
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:auto auto 1fr auto;
+  align-items:start;
+  gap:12px;
+  border-radius:20px;
   background:
     radial-gradient(circle at 82% 18%,rgba(247,215,121,.18),transparent 30%),
     linear-gradient(145deg,rgba(247,215,121,.1),rgba(255,255,255,.025) 62%);
-}
-
-.award-card::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:0;
-  background:linear-gradient(125deg,rgba(255,255,255,.045),transparent 38%);
-  pointer-events:none;
-}
-
-.award-card::after{
-  content:attr(data-result);
-  position:absolute;
-  right:-.04em;
-  bottom:-.27em;
-  z-index:0;
-  color:rgba(255,255,255,.035);
-  font-size:clamp(72px,7vw,118px);
-  font-weight:850;
-  line-height:1;
-  letter-spacing:-.08em;
-  white-space:nowrap;
-  pointer-events:none;
-}
-
-.award-card:hover,
-.award-card:focus-visible{
-  transform:translateY(-3px);
-  border-color:rgba(247,215,121,.58);
-  box-shadow:0 18px 50px rgba(0,0,0,.26);
 }
 
 .award-card > *{position:relative;z-index:1}
@@ -609,173 +592,67 @@ body.portfolio-app-ready .portfolio-app{
   inset:auto 0 0;
   z-index:0;
   width:100%;
-  height:58%;
+  height:72%;
   object-fit:cover;
   object-position:var(--award-photo-position,center 34%);
-  opacity:.38;
-  filter:saturate(.65) contrast(1.08);
-  -webkit-mask-image:linear-gradient(to bottom,transparent,black 30%);
-  mask-image:linear-gradient(to bottom,transparent,black 30%);
+  opacity:.3;
+  -webkit-mask-image:linear-gradient(to bottom,transparent,black 40%);
+  mask-image:linear-gradient(to bottom,transparent,black 40%);
   pointer-events:none;
 }
 
-.award-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-
-.award-card-index{
-  font-family:var(--mono);
-  font-size:9px;
-  letter-spacing:.12em;
-  color:var(--app-accent);
-}
-
-.award-card-status{
-  padding:5px 8px;
-  border:1px solid rgba(255,255,255,.15);
-  border-radius:999px;
-  color:#aeb3c1;
-  font-family:var(--mono);
-  font-size:7px;
-  letter-spacing:.11em;
-}
-
-.award-card.is-winner .award-card-status{
-  border-color:rgba(247,215,121,.4);
-  background:rgba(247,215,121,.08);
-  color:#f7d779;
-}
-
 .award-card-rank{
-  color:#fff;
-  font-size:clamp(40px,3.8vw,62px);
-  font-weight:820;
-  line-height:.95;
+  color:#e1c778;
+  font-size:clamp(16px,1.45vw,23px);
+  font-weight:800;
+  line-height:1.1;
+  letter-spacing:-.04em;
+}
+
+.award-card.is-winner .award-card-rank{
+  color:#f7d779;
+  font-size:clamp(31px,4vw,63px);
   letter-spacing:-.06em;
 }
 
-.award-card.is-winner .award-card-rank{color:#f7d779}
+.award-card:not(.is-winner) .award-card-copy{grid-column:1 / -1;grid-row:2}
+.award-card.is-winner .award-card-copy{grid-row:3;align-self:end}
 
-.award-card.is-winner::after{color:rgba(247,215,121,.06)}
-
-.award-card.has-metrics:not(.is-featured){
-  padding:clamp(14px,1.35vw,21px);
-  gap:6px;
-}
-
-.award-card.has-metrics:not(.is-featured) .award-card-rank{
-  font-size:clamp(36px,3.2vw,52px);
-}
-
-.award-card.has-metrics:not(.is-featured) .award-card-content,
-.award-card.has-metrics:not(.is-featured) .award-card-copy{gap:6px}
-
-.award-card.has-metrics:not(.is-featured) .award-card-metrics > span{padding:10px 8px}
-.award-card.has-metrics:not(.is-featured) .award-card-proof{padding:6px 8px}
-.award-card.has-metrics:not(.is-featured) .award-card-cta{padding-top:7px}
-
-.award-card.is-featured .award-card-rank{
-  align-self:center;
-  font-size:clamp(62px,6.4vw,104px);
-}
-
-.award-card-content{
-  align-self:end;
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-}
-
-.award-card.is-featured .award-card-content{
-  align-self:stretch;
-  justify-content:space-between;
-}
-
-.award-card-copy{
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-}
+.award-card-copy{display:grid;gap:4px}
 
 .award-card-metrics{
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:8px;
+  gap:6px;
 }
 
 .award-card-metrics > span{
-  padding:14px 10px;
-  display:flex;
-  flex-direction:column;
-  gap:5px;
+  padding:8px;
+  display:grid;
+  gap:4px;
   border:1px solid rgba(247,215,121,.2);
-  border-radius:10px;
-  background:rgba(247,215,121,.055);
+  border-radius:8px;
+  background:rgba(16,15,12,.45);
 }
 
-.award-card-metrics b{
-  color:#fff;
-  font-size:20px;
-  line-height:1;
-  letter-spacing:-.04em;
-}
-
-.award-card-metrics small{
-  color:#a99c73;
-  font-family:var(--mono);
-  font-size:7px;
-  letter-spacing:.08em;
-}
+.award-card-metrics b{color:#fff;font-size:clamp(14px,1.6vw,24px);line-height:1.1}
+.award-card-metrics small{color:#dfd1a8;font-size:9px}
 
 .award-card-title{
-  display:-webkit-box;
-  overflow:hidden;
-  -webkit-box-orient:vertical;
-  -webkit-line-clamp:2;
   color:#fff;
-  font-size:clamp(15px,1.35vw,21px);
+  font-size:clamp(12px,1.12vw,17px);
   font-weight:720;
-  line-height:1.35;
-}
-
-.award-card.is-featured .award-card-title{font-size:clamp(23px,2.2vw,34px)}
-
-.award-card-proof{
-  width:max-content;
-  max-width:100%;
-  display:inline-flex;
-  align-items:center;
-  gap:7px;
-  padding:7px 9px;
-  border:1px solid rgba(247,215,121,.2);
-  border-radius:7px;
-  background:rgba(247,215,121,.055);
-  color:#d6c78f;
-  font-family:var(--mono);
-  font-size:9px;
   line-height:1.3;
+  overflow-wrap:anywhere;
 }
 
-.award-card-proof i{color:#f7d779;font-style:normal}
+.award-card.is-winner .award-card-title{font-size:clamp(17px,1.7vw,26px)}
+.award-card-proof{color:#c6c2b5;font-size:clamp(10px,.85vw,13px);line-height:1.35}
 
-.award-card-cta{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding-top:11px;
-  border-top:1px solid rgba(255,255,255,.11);
-  color:#959ba9;
-  font-family:var(--mono);
-  font-size:8px;
-  letter-spacing:.1em;
-  text-transform:uppercase;
-}
-
-.award-card-cta span{color:#fff;font-size:13px}
-
-.award-card:hover .award-card-cta,
-.award-card:focus-visible .award-card-cta{color:#fff}
-
-.award-card:hover .award-card-cta span,
-.award-card:focus-visible .award-card-cta span{color:#f7d779}
+.award-card-cta{color:#bdbfc8;font-size:11px}
+.award-card:not(.is-winner) .award-card-cta{grid-column:2;grid-row:1}
+.award-card.is-winner .award-card-cta{grid-row:4}
+.award-card-cta span{color:#f7d779}
 
 .portfolio-app .portfolio-detail{
   min-height:0;
@@ -984,8 +861,6 @@ body.portfolio-app-ready .portfolio-app{
   .profile-scene-photo{right:-2vw;width:min(62vw,660px)}
   .profile-scene-copy{left:clamp(32px,6vw,72px);width:min(48vw,520px)}
   .profile-scene-copy h1{font-size:clamp(62px,10vw,100px)}
-  .project-overview-grid{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr))}
-  .award-overview-grid{grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
   .portfolio-detail-content{grid-template-columns:1fr;padding:32px 24px 56px;gap:26px;align-items:start}
   .detail-media{order:-1}
   .detail-stage,.detail-award-poster{height:min(52vh,500px)}
@@ -1015,7 +890,7 @@ body.portfolio-app-ready .portfolio-app{
   .scene-heading{align-items:flex-start;margin-bottom:12px}
   .scene-heading h2{font-size:30px}
   .scene-heading > p{max-width:12em;font-size:9px}
-  .project-overview-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));gap:6px}
+  .project-overview-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(90px,1fr);gap:6px}
   .project-card:nth-child(-n+5){grid-row:auto}
   .project-card{border-radius:12px}
   .project-card-copy{padding:7px}
@@ -1024,43 +899,20 @@ body.portfolio-app-ready .portfolio-app{
   .project-card-main{gap:0}
   .project-card-title,.project-card.is-spotlight .project-card-title{font-size:9px;letter-spacing:-.01em}
   .project-card-subtitle,.project-card-foot{display:none}
-  .award-overview-grid{grid-template-columns:1fr;grid-template-rows:repeat(7,minmax(0,1fr));gap:7px}
-  .award-card,
-  .award-card:nth-child(-n+3){
-    grid-column:auto;
-    grid-row:auto;
-    padding:10px 12px;
-    grid-template-columns:92px minmax(0,1fr) 28px;
-    grid-template-rows:auto 1fr;
-    align-items:center;
-    column-gap:11px;
-    row-gap:5px;
-    border-radius:15px;
+  .award-overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .award-card{grid-column:auto}
+  .award-card.is-winner{
+    grid-column:1 / -1;
+    min-height:122px;
+    grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);
+    grid-template-rows:auto 1fr auto;
+    gap:6px 10px;
   }
-  .award-card::after{display:none}
-  .award-card-photo{display:none}
-  .award-card-top{grid-column:1 / -1;grid-row:1}
-  .award-card-index{font-size:7px}
-  .award-card-status{padding:3px 6px;font-size:6px}
-  .award-card-rank,
-  .award-card.is-featured .award-card-rank,
-  .award-card.has-metrics:not(.is-featured) .award-card-rank{
-    grid-column:1;
-    grid-row:2;
-    align-self:center;
-    font-size:21px;
-    line-height:1;
-    white-space:nowrap;
-  }
-  .award-card-content{grid-column:2;grid-row:2;align-self:center;gap:4px;min-width:0}
-  .award-card.is-featured .award-card-content{align-self:center}
-  .award-card-copy{gap:4px}
-  .award-card-metrics{display:none}
-  .award-card-title,
-  .award-card.is-featured .award-card-title{font-size:11px;line-height:1.25;-webkit-line-clamp:2}
-  .award-card-proof{padding:0;border:0;background:transparent;font-size:7px;white-space:nowrap}
-  .award-card-cta{grid-column:3;grid-row:2;width:28px;height:28px;padding:0;border:1px solid rgba(255,255,255,.13);border-radius:50%;font-size:0;justify-content:center}
-  .award-card-cta span{font-size:12px}
+  .award-card.is-winner .award-card-copy{grid-column:1;grid-row:2;align-self:start}
+  .award-card.is-winner .award-card-cta{grid-column:1;grid-row:3}
+  .award-card-metrics{grid-column:2;grid-row:1 / -1;align-self:center;gap:4px}
+  .award-card-metrics > span{padding:5px 3px;text-align:center}
+  .award-card-metrics small{font-size:8px}
   .portfolio-detail-content{padding:20px 16px 42px}
   .detail-stage,.detail-award-poster{height:min(42vh,340px);border-radius:13px}
   .detail-title{font-size:39px}
