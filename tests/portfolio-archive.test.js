@@ -37,23 +37,23 @@ test('the full-screen portfolio renderer excludes archived projects', () => {
   );
 });
 
-test('archived projects remain stored while only 15 projects are visible', () => {
+test('archived projects remain stored while only 16 projects are visible', () => {
   const projects = projectEntries();
   const visible = projects.filter((project) => !project.archived);
   const archived = projects.filter((project) => project.archived);
 
-  assert.equal(projects.length, 19);
-  assert.equal(visible.length, 15);
+  assert.equal(projects.length, 20);
+  assert.equal(visible.length, 16);
   assert.equal(archived.length, 4);
-  assert.equal(visible.map((project) => project.index).join(','), '01,02,03,04,05,06,07,08,09,10,11,12,13,14,15');
+  assert.equal(visible.map((project) => project.index).join(','), '01,02,03,04,05,06,07,08,09,10,11,12,13,14,15,16');
   assert.deepEqual(
     archived.map((project) => project.title.split(' ')[0]),
     ['정부혜택', 'RUNA', '운동', 'GRIT'],
   );
 });
 
-test('the Work Index and runnable project links match the 15-project portfolio', () => {
-  assert.match(work, /<span class="kr">15 Projects<\/span>/);
+test('the Work Index and runnable project links match the 16-project portfolio', () => {
+  assert.match(work, /<span class="kr">16 Projects<\/span>/);
 
   const romance = projectChunks().find((chunk) => chunk.includes('<h3>연애 시뮬레이션'));
   const seoul = projectChunks().find((chunk) => chunk.includes('<h3>서울 1147'));
@@ -208,7 +208,7 @@ test('the portfolio home is reduced to exactly three overview scenes', () => {
   assert.match(html, /id="award-overview"/);
 });
 
-test('the overview reuses all 15 projects and all 7 awards as clickable detail sources', () => {
+test('the overview reuses all 16 projects and all 7 awards as clickable detail sources', () => {
   assert.ok(appJs.includes("work.querySelectorAll('.entry:not([data-portfolio-status=\"archived\"])')"));
   assert.ok(appJs.includes("awardsSource.querySelectorAll(':scope > .wrap > .entry')"));
   assert.equal((awards.match(/<div class="entry rev">/g) || []).length, 7);
