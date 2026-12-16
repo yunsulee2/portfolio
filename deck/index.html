@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이윤수 포트폴리오 · Lee Yunsu</title>
+<meta name="description" content="기획부터 개발, 시장 검증까지 AI 오케스트레이션으로 혼자서도 팀 단위의 속도를 내는 AI 네이티브 메이커 이윤수의 포트폴리오">
+<meta property="og:title" content="이윤수 포트폴리오 · Lee Yunsu">
+<meta property="og:description" content="기획부터 개발, 시장 검증까지 AI 오케스트레이션으로 혼자서도 팀 단위의 속도를 내는 AI 네이티브 메이커">
+<meta property="og:image" content="https://yunsulee2.github.io/portfolio/deck/01.jpg">
+<meta property="og:type" content="website">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{background:#16171b;overflow-x:hidden;scroll-snap-type:y mandatory;scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#fff}
+  .slide{height:100vh;height:100dvh;display:flex;align-items:center;justify-content:center;scroll-snap-align:start}
+  .slide img{display:block;width:min(100%,177.78vh);width:min(100%,177.78dvh);height:auto;aspect-ratio:16/9;background:#fafafa}
+  .bar{position:fixed;top:14px;right:16px;display:flex;gap:8px;z-index:10}
+  .bar span,.bar a{font-size:13px;line-height:1;padding:9px 12px;border-radius:999px;background:rgba(20,22,28,.72);color:#fff;text-decoration:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .bar a:hover{background:rgba(47,76,221,.9)}
+  @media (orientation:portrait){
+    html{scroll-snap-type:none}
+    .slide{height:auto;padding:6px 0}
+    .slide img{width:100%}
+    .bar{top:auto;bottom:14px;right:50%;transform:translateX(50%)}
+  }
+</style>
+</head>
+<body>
+<div class="bar"><span id="cnt">1 / 13</span><a href="../LeeYunsu_Portfolio.pdf" download>PDF 다운로드</a></div>
+<main id="deck"></main>
+<script>
+  const N = 13, deck = document.getElementById('deck'), cnt = document.getElementById('cnt');
+  for (let i = 1; i <= N; i++) {
+    const s = document.createElement('section'); s.className = 'slide'; s.id = 'p' + i;
+    const img = new Image(2560, 1440);
+    img.src = String(i).padStart(2, '0') + '.jpg';
+    img.alt = '이윤수 포트폴리오 ' + i + '페이지';
+    img.loading = i <= 2 ? 'eager' : 'lazy';
+    img.decoding = 'async';
+    s.appendChild(img); deck.appendChild(s);
+  }
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) cnt.textContent = e.target.id.slice(1) + ' / ' + N;
+  }), { threshold: 0.6 });
+  document.querySelectorAll('.slide').forEach(s => io.observe(s));
+</script>
+</body>
+</html>
